@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<meta name="description" content="Latihan UAS SMA Paket 2: latihan soal kelas 10, 11, dan 12 per topik dengan pembahasan dan analisis skor.">
+<title>Latihan UAS SMA Paket 2 — Latihan Soal Kelas 10-12</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--biru:#4338ca;--biru-d:#3730a3;--hijau:#16a34a;--soft:#e0e7ff;--latar:#eef2ff;--ink:#102a43;--muted:#526d82;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--salah:#b91c1c;--salah-bg:#fee2e2;--kuning:#b45309;--kuning-bg:#fef3c7;--garis:#c7d2fe;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--ink);padding:0 14px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.5}
+header.appbar{position:sticky;top:0;z-index:20;background:var(--latar);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--biru);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+header.appbar h1{font-size:19px;margin:0;line-height:1.2}
+header.appbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--kuning-bg);color:var(--kuning);border:1px solid #fcd34d}
+.badge.penuh{background:var(--ok-bg);color:var(--ok);border-color:#86efac}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(2,132,199,.08);border:1px solid var(--garis)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--biru);color:#fff;font-weight:700;border:none;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--biru-d);border:2px solid var(--soft)}
+.btn.lebar{width:100%}
+.tumpuk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.kelas-row{display:flex;gap:8px;margin-top:10px}
+.kelas-btn{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--soft);background:#fff;font-weight:800;font-size:16px;color:var(--biru-d);cursor:pointer;min-height:52px}
+.kelas-btn.aktif{background:var(--biru);color:#fff;border-color:var(--biru)}
+.topik{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:14px;padding:14px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(2,132,199,.06)}
+.topik .info{flex:1;min-width:0}.topik .nama{font-weight:700;font-size:16px}.topik .meta{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.chip.gratis{background:var(--ok-bg);color:var(--ok)}.chip.kunci{background:var(--kuning-bg);color:var(--kuning)}
+.bar{height:10px;background:#e0e7ff;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--biru);border-radius:99px}
+.bar.ok>i{background:var(--ok)}.bar.warn>i{background:#d97706}.bar.low>i{background:var(--salah)}
+.soal-teks{font-size:19px;font-weight:600}
+.opsi{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:14px;margin-top:8px;font-size:17px;cursor:pointer;min-height:52px}
+.opsi.benar{border-color:var(--ok);background:var(--ok-bg)}
+.opsi.salah{border-color:var(--salah);background:var(--salah-bg)}
+.opsi:disabled{cursor:default}
+.pembahasan{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--garis);font-size:15px}
+input.kode{width:100%;padding:13px;border:2px solid var(--garis);border-radius:12px;font-size:16px;text-transform:uppercase}
+.skor-besar{font-size:40px;font-weight:800;text-align:center;color:var(--biru-d)}
+.bintang{text-align:center;font-size:26px;letter-spacing:4px}
+.fakta{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:12px;font-size:14px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="logo">SMA</div>
+  <div><h1>Latihan UAS SMA Paket 2</h1><p>Latihan soal kelas 10, 11, dan 12</p></div>
+  <span class="badge" id="badge">Demo Gratis</span>
+</header>
+<main id="app"></main>
+<footer>Toko Aplikasi Edukasi AwwanMahda • Latihan soal SMA per topik dengan pembahasan.</footer>
+<script>
+"use strict";
+const DATA = {"soal": [{"kelas": 10, "topik": "Matematika: Eksponen & Persamaan", "soal": "Nilai dari 2³ × 2² adalah …", "pilihan": ["32", "16", "64", "10"], "jawaban": 0, "pembahasan": "2³×2²=2⁵=32.", "id": "S001"}, {"kelas": 10, "topik": "Matematika: Eksponen & Persamaan", "soal": "Bentuk sederhana dari √50 adalah …", "pilihan": ["2√5", "5√2", "25√2", "√25"], "jawaban": 1, "pembahasan": "√50=√(25×2)=5√2.", "id": "S002"}, {"kelas": 10, "topik": "Matematika: Eksponen & Persamaan", "soal": "Penyelesaian dari |x-2|=3 adalah …", "pilihan": ["x=5 saja", "x=-1 saja", "x=5 atau x=-1", "x=1 atau x=-5"], "jawaban": 2, "pembahasan": "|x-2|=3 berarti x-2=3 atau x-2=-3, jadi x=5 atau x=-1.", "id": "S003"}, {"kelas": 10, "topik": "Matematika: Eksponen & Persamaan", "soal": "Jika 3x+5=20, nilai x adalah …", "pilihan": ["3", "15", "25", "5"], "jawaban": 3, "pembahasan": "3x=15, x=5.", "id": "S004"}, {"kelas": 10, "topik": "Matematika: Eksponen & Persamaan", "soal": "Hasil dari (2²)³ adalah …", "pilihan": ["64", "32", "12", "36"], "jawaban": 0, "pembahasan": "(2²)³=2⁶=64.", "id": "S005"}, {"kelas": 10, "topik": "Bahasa Indonesia: Laporan & Anekdot", "soal": "Teks laporan hasil observasi bersifat …", "pilihan": ["Penuh khayalan", "Objektif dan faktual", "Berisi pendapat pribadi saja", "Mengajak membeli"], "jawaban": 1, "pembahasan": "Laporan observasi objektif dan faktual.", "id": "S006"}, {"kelas": 10, "topik": "Bahasa Indonesia: Laporan & Anekdot", "soal": "Struktur teks laporan hasil observasi diawali dengan …", "pilihan": ["Koda", "Reaksi", "Pernyataan umum", "Abstraksi anekdot"], "jawaban": 2, "pembahasan": "Laporan diawali pernyataan umum.", "id": "S007"}, {"kelas": 10, "topik": "Bahasa Indonesia: Laporan & Anekdot", "soal": "Teks anekdot berisi …", "pilihan": ["Laporan pengamatan", "Langkah membuat kue", "Berita resmi", "Cerita lucu yang menyindir"], "jawaban": 3, "pembahasan": "Anekdot adalah cerita lucu bermuatan sindiran.", "id": "S008"}, {"kelas": 10, "topik": "Bahasa Indonesia: Laporan & Anekdot", "soal": "Bagian anekdot yang berisi kelucuan utama disebut …", "pilihan": ["Krisis", "Orientasi saja", "Judul", "Sumber"], "jawaban": 0, "pembahasan": "Krisis memuat peristiwa lucu/menarik.", "id": "S009"}, {"kelas": 10, "topik": "Bahasa Indonesia: Laporan & Anekdot", "soal": "Kalimat definisi dalam laporan observasi contohnya …", "pilihan": ["Kucing itu lucu sekali", "Kucing adalah hewan mamalia berkaki empat", "Ayo pelihara kucing", "Kemarin kucingku tidur"], "jawaban": 1, "pembahasan": "Definisi menjelaskan pengertian secara umum.", "id": "S010"}, {"kelas": 10, "topik": "Bahasa Inggris: Descriptive & Past", "soal": "Descriptive text aims to …", "pilihan": ["tell a past event only", "give instructions", "describe a person, place, or thing", "argue about an issue"], "jawaban": 2, "pembahasan": "Descriptive text describes a specific subject.", "id": "S011"}, {"kelas": 10, "topik": "Bahasa Inggris: Descriptive & Past", "soal": "The structure of descriptive text is …", "pilihan": ["orientation, complication, resolution", "goal, materials, steps", "thesis, arguments, reiteration", "identification and description"], "jawaban": 3, "pembahasan": "Descriptive: identification lalu description.", "id": "S012"}, {"kelas": 10, "topik": "Bahasa Inggris: Descriptive & Past", "soal": "She ___ her homework last night.", "pilihan": ["did", "do", "does", "doing now"], "jawaban": 0, "pembahasan": "Last night menandai past tense: did.", "id": "S013"}, {"kelas": 10, "topik": "Bahasa Inggris: Descriptive & Past", "soal": "Which sentence is in simple past tense?", "pilihan": ["They visit Bali every year.", "They visited Bali last year.", "They are visiting Bali now.", "They will visit Bali tomorrow."], "jawaban": 1, "pembahasan": "Visited + last year adalah simple past.", "id": "S014"}, {"kelas": 10, "topik": "Bahasa Inggris: Descriptive & Past", "soal": "The adjective in 'a beautiful garden' is …", "pilihan": ["garden", "a", "beautiful", "in"], "jawaban": 2, "pembahasan": "Beautiful menerangkan garden, jadi kata sifat.", "id": "S015"}, {"kelas": 10, "topik": "IPA: Besaran & Keanekaragaman", "soal": "Besaran pokok dalam SI yang satuannya kelvin adalah …", "pilihan": ["Massa", "Waktu", "Kuat arus", "Suhu"], "jawaban": 3, "pembahasan": "Kelvin adalah satuan suhu.", "id": "S016"}, {"kelas": 10, "topik": "IPA: Besaran & Keanekaragaman", "soal": "Jangka sorong digunakan untuk mengukur …", "pilihan": ["Panjang benda kecil dengan ketelitian tinggi", "Massa benda", "Suhu benda", "Waktu tempuh"], "jawaban": 0, "pembahasan": "Jangka sorong mengukur panjang kecil secara teliti.", "id": "S017"}, {"kelas": 10, "topik": "IPA: Besaran & Keanekaragaman", "soal": "Keanekaragaman hayati tingkat gen contohnya …", "pilihan": ["Perbedaan harimau dan kucing", "Variasi warna bunga mawar", "Perbedaan hutan dan sawah", "Perbedaan musim"], "jawaban": 1, "pembahasan": "Variasi dalam satu spesies adalah tingkat gen.", "id": "S018"}, {"kelas": 10, "topik": "IPA: Besaran & Keanekaragaman", "soal": "Nama ilmiah manusia adalah …", "pilihan": ["Homo erectus", "Pan troglodytes", "Homo sapiens", "Canis lupus"], "jawaban": 2, "pembahasan": "Nama ilmiah manusia: Homo sapiens.", "id": "S019"}, {"kelas": 10, "topik": "IPA: Besaran & Keanekaragaman", "soal": "Garis Wallace membatasi fauna tipe …", "pilihan": ["Australis dan Eropa", "Afrika dan Asia", "Amerika dan Asia", "Asiatis dan peralihan"], "jawaban": 3, "pembahasan": "Garis Wallace membatasi fauna Asiatis dan peralihan.", "id": "S020"}, {"kelas": 10, "topik": "IPS: Sejarah & Geografi", "soal": "Manusia purba yang ditemukan di Sangiran antara lain …", "pilihan": ["Pithecanthropus erectus", "Homo wajakensis saja", "Meganthropus saja tanpa temuan lain", "Neanderthal Eropa"], "jawaban": 0, "pembahasan": "Sangiran terkenal dengan temuan Pithecanthropus erectus.", "id": "S021"}, {"kelas": 10, "topik": "IPS: Sejarah & Geografi", "soal": "Kerajaan bercorak Hindu paling awal di Nusantara adalah …", "pilihan": ["Majapahit", "Kutai", "Sriwijaya", "Mataram Islam"], "jawaban": 1, "pembahasan": "Kutai adalah kerajaan Hindu tertua di Indonesia.", "id": "S022"}, {"kelas": 10, "topik": "IPS: Sejarah & Geografi", "soal": "Lapisan atmosfer tempat terjadinya cuaca adalah …", "pilihan": ["Stratosfer", "Mesosfer", "Troposfer", "Eksosfer"], "jawaban": 2, "pembahasan": "Cuaca terjadi di troposfer.", "id": "S023"}, {"kelas": 10, "topik": "IPS: Sejarah & Geografi", "soal": "Gempa yang disebabkan pergeseran lempeng disebut gempa …", "pilihan": ["Vulkanik", "Runtuhan", "Buatan", "Tektonik"], "jawaban": 3, "pembahasan": "Pergeseran lempeng menyebabkan gempa tektonik.", "id": "S024"}, {"kelas": 10, "topik": "IPS: Sejarah & Geografi", "soal": "Peta yang menggambarkan permukaan bumi secara umum disebut peta …", "pilihan": ["Topografi", "Tematik khusus penduduk", "Kadaster", "Navigasi saja"], "jawaban": 0, "pembahasan": "Peta topografi menggambarkan permukaan bumi secara umum.", "id": "S025"}, {"kelas": 10, "topik": "PPKn: Pancasila & UUD 1945", "soal": "Pancasila dirumuskan dalam sidang …", "pilihan": ["PPKI saja", "BPUPKI", "KNIP", "DPR pertama"], "jawaban": 1, "pembahasan": "Rumusan Pancasila dibahas dalam BPUPKI.", "id": "S026"}, {"kelas": 10, "topik": "PPKn: Pancasila & UUD 1945", "soal": "Piagam Jakarta dirumuskan pada …", "pilihan": ["1 Juni 1945", "17 Agustus 1945", "22 Juni 1945", "18 Agustus 1945"], "jawaban": 2, "pembahasan": "Piagam Jakarta dirumuskan 22 Juni 1945.", "id": "S027"}, {"kelas": 10, "topik": "PPKn: Pancasila & UUD 1945", "soal": "Pasal 1 ayat (2) UUD 1945 menegaskan kedaulatan berada di tangan …", "pilihan": ["Presiden", "MPR saja", "Mahkamah Agung", "Rakyat"], "jawaban": 3, "pembahasan": "Kedaulatan berada di tangan rakyat.", "id": "S028"}, {"kelas": 10, "topik": "PPKn: Pancasila & UUD 1945", "soal": "Lembaga negara yang memegang kekuasaan kehakiman tertinggi adalah …", "pilihan": ["Mahkamah Agung", "DPR", "BPK", "KPU"], "jawaban": 0, "pembahasan": "MA adalah lembaga kehakiman tertinggi.", "id": "S029"}, {"kelas": 10, "topik": "PPKn: Pancasila & UUD 1945", "soal": "Bentuk negara Indonesia menurut Pasal 1 ayat (1) UUD 1945 adalah …", "pilihan": ["Federal", "Kesatuan", "Konfederasi", "Monarki"], "jawaban": 1, "pembahasan": "Indonesia adalah negara kesatuan.", "id": "S030"}, {"kelas": 11, "topik": "Matematika: Matriks & Barisan", "soal": "Determinan matriks [[2,3],[1,4]] adalah …", "pilihan": ["8", "11", "5", "-5"], "jawaban": 2, "pembahasan": "Determinan=2×4-3×1=8-3=5.", "id": "S031"}, {"kelas": 11, "topik": "Matematika: Matriks & Barisan", "soal": "Suku ke-5 barisan aritmetika 3,7,11,… adalah …", "pilihan": ["15", "23", "17", "19"], "jawaban": 3, "pembahasan": "Beda 4; suku ke-5=3+4×4=19.", "id": "S032"}, {"kelas": 11, "topik": "Matematika: Matriks & Barisan", "soal": "Jumlah 5 suku pertama deret 2+4+6+8+10 adalah …", "pilihan": ["30", "20", "25", "40"], "jawaban": 0, "pembahasan": "2+4+6+8+10=30.", "id": "S033"}, {"kelas": 11, "topik": "Matematika: Matriks & Barisan", "soal": "Rasio barisan geometri 2,6,18,… adalah …", "pilihan": ["2", "3", "4", "6"], "jawaban": 1, "pembahasan": "18/6=3 dan 6/2=3.", "id": "S034"}, {"kelas": 11, "topik": "Matematika: Matriks & Barisan", "soal": "Hasil perkalian matriks [[1,0],[0,1]] dengan vektor [5,7] adalah …", "pilihan": ["[7,5]", "[0,0]", "[5,7]", "[12,12]"], "jawaban": 2, "pembahasan": "Matriks identitas tidak mengubah vektor.", "id": "S035"}, {"kelas": 11, "topik": "Bahasa Indonesia: Prosedur & Eksplanasi", "soal": "Teks prosedur bertujuan untuk …", "pilihan": ["Menyindir pejabat", "Menceritakan dongeng", "Menggambarkan pantai", "Menjelaskan langkah melakukan sesuatu"], "jawaban": 3, "pembahasan": "Prosedur menjelaskan langkah-langkah.", "id": "S036"}, {"kelas": 11, "topik": "Bahasa Indonesia: Prosedur & Eksplanasi", "soal": "Kata kerja imperatif dalam teks prosedur contohnya …", "pilihan": ["Tuangkan air ke dalam gelas", "Air itu jernih", "Dia menuang air kemarin", "Air sangat penting"], "jawaban": 0, "pembahasan": "Imperatif berupa perintah: tuangkan.", "id": "S037"}, {"kelas": 11, "topik": "Bahasa Indonesia: Prosedur & Eksplanasi", "soal": "Teks eksplanasi menjelaskan …", "pilihan": ["Cara membuat layang-layang", "Proses terjadinya fenomena", "Cerita lucu", "Iklan produk"], "jawaban": 1, "pembahasan": "Eksplanasi menjelaskan proses fenomena.", "id": "S038"}, {"kelas": 11, "topik": "Bahasa Indonesia: Prosedur & Eksplanasi", "soal": "Struktur teks eksplanasi diawali dengan …", "pilihan": ["Koda", "Krisis", "Pernyataan umum", "Reorientasi cerita"], "jawaban": 2, "pembahasan": "Eksplanasi diawali pernyataan umum.", "id": "S039"}, {"kelas": 11, "topik": "Bahasa Indonesia: Prosedur & Eksplanasi", "soal": "Konjungsi kausalitas contohnya …", "pilihan": ["Dan", "Tetapi", "Atau", "Karena"], "jawaban": 3, "pembahasan": "Karena menunjukkan sebab-akibat.", "id": "S040"}, {"kelas": 11, "topik": "Bahasa Inggris: Passive & Conditional", "soal": "The letter ___ yesterday.", "pilihan": ["was sent", "sends", "send", "sending now"], "jawaban": 0, "pembahasan": "Pasif lampau: was sent.", "id": "S041"}, {"kelas": 11, "topik": "Bahasa Inggris: Passive & Conditional", "soal": "If it rains, we ___ at home.", "pilihan": ["would have stayed", "will stay", "stayed yesterday", "stays yesterday"], "jawaban": 1, "pembahasan": "Conditional type 1: If + present, will + verb.", "id": "S042"}, {"kelas": 11, "topik": "Bahasa Inggris: Passive & Conditional", "soal": "Passive voice of 'They built the bridge in 1990' is …", "pilihan": ["The bridge builds in 1990", "The bridge is build in 1990", "The bridge was built in 1990", "They were built the bridge"], "jawaban": 2, "pembahasan": "Objek menjadi subjek dengan was built.", "id": "S043"}, {"kelas": 11, "topik": "Bahasa Inggris: Passive & Conditional", "soal": "If I ___ rich, I would travel the world.", "pilihan": ["am", "will be", "was yesterday only", "were"], "jawaban": 3, "pembahasan": "Conditional type 2 memakai were untuk semua subjek.", "id": "S044"}, {"kelas": 11, "topik": "Bahasa Inggris: Passive & Conditional", "soal": "The report ___ by the students every week.", "pilihan": ["is written", "writes", "wrote yesterday", "writing now only"], "jawaban": 0, "pembahasan": "Pasif present: is written.", "id": "S045"}, {"kelas": 11, "topik": "IPA: Kimia & Sel", "soal": "Ikatan yang terbentuk karena serah terima elektron adalah ikatan …", "pilihan": ["Kovalen", "Ion", "Logam", "Hidrogen"], "jawaban": 1, "pembahasan": "Serah terima elektron membentuk ikatan ion.", "id": "S046"}, {"kelas": 11, "topik": "IPA: Kimia & Sel", "soal": "pH larutan asam adalah …", "pilihan": ["Lebih dari 7", "Tepat 14", "Kurang dari 7", "Selalu 7"], "jawaban": 2, "pembahasan": "Asam memiliki pH < 7.", "id": "S047"}, {"kelas": 11, "topik": "IPA: Kimia & Sel", "soal": "Organel sel yang berfungsi sebagai tempat respirasi adalah …", "pilihan": ["Ribosom", "Vakuola", "Lisosom", "Mitokondria"], "jawaban": 3, "pembahasan": "Mitokondria adalah tempat respirasi sel.", "id": "S048"}, {"kelas": 11, "topik": "IPA: Kimia & Sel", "soal": "Reaksi yang melepaskan kalor disebut reaksi …", "pilihan": ["Eksoterm", "Endoterm", "Netralisasi saja", "Reduksi saja"], "jawaban": 0, "pembahasan": "Eksoterm melepaskan kalor.", "id": "S049"}, {"kelas": 11, "topik": "IPA: Kimia & Sel", "soal": "Molekul air memiliki rumus …", "pilihan": ["CO₂", "H₂O", "O₂", "NaCl"], "jawaban": 1, "pembahasan": "Air: H₂O.", "id": "S050"}, {"kelas": 11, "topik": "IPS: Ekonomi & Sosiologi", "soal": "Hukum permintaan menyatakan jika harga naik, jumlah yang diminta …", "pilihan": ["Naik", "Tetap selalu", "Turun", "Tidak berpengaruh"], "jawaban": 2, "pembahasan": "Harga naik → permintaan turun.", "id": "S051"}, {"kelas": 11, "topik": "IPS: Ekonomi & Sosiologi", "soal": "Pasar dengan satu penjual disebut …", "pilihan": ["Oligopoli", "Persaingan sempurna", "Monopolistik", "Monopoli"], "jawaban": 3, "pembahasan": "Satu penjual adalah monopoli.", "id": "S052"}, {"kelas": 11, "topik": "IPS: Ekonomi & Sosiologi", "soal": "Kelompok sosial yang anggotanya memiliki hubungan akrab disebut kelompok …", "pilihan": ["Primer", "Sekunder", "Formal", "Besar"], "jawaban": 0, "pembahasan": "Kelompok primer bersifat akrab dan personal.", "id": "S053"}, {"kelas": 11, "topik": "IPS: Ekonomi & Sosiologi", "soal": "Perubahan sosial yang direncanakan contohnya …", "pilihan": ["Gempa bumi", "Pembangunan sekolah oleh pemerintah", "Banjir bandang", "Letusan gunung"], "jawaban": 1, "pembahasan": "Pembangunan sekolah adalah perubahan terencana.", "id": "S054"}, {"kelas": 11, "topik": "IPS: Ekonomi & Sosiologi", "soal": "Inflasi adalah …", "pilihan": ["Penurunan harga sekali", "Kenaikan satu barang saja", "Kenaikan harga secara umum dan terus-menerus", "Penurunan nilai mata uang sesaat"], "jawaban": 2, "pembahasan": "Inflasi adalah kenaikan harga umum berkelanjutan.", "id": "S055"}, {"kelas": 11, "topik": "PPKn: Demokrasi & HAM", "soal": "Prinsip demokrasi Pancasila menekankan …", "pilihan": ["Suara terbanyak tanpa musyawarah", "Kekuasaan mutlak pemimpin", "Golongan terkuat", "Musyawarah untuk mufakat"], "jawaban": 3, "pembahasan": "Demokrasi Pancasila menekankan musyawarah mufakat.", "id": "S056"}, {"kelas": 11, "topik": "PPKn: Demokrasi & HAM", "soal": "Komisi Nasional Hak Asasi Manusia disingkat …", "pilihan": ["Komnas HAM", "KPK", "KPU", "Kompolnas"], "jawaban": 0, "pembahasan": "Komnas HAM adalah Komisi Nasional HAM.", "id": "S057"}, {"kelas": 11, "topik": "PPKn: Demokrasi & HAM", "soal": "Hak untuk hidup termasuk hak asasi yang …", "pilihan": ["Dapat dicabut pemerintah", "Tidak dapat dikurangi dalam keadaan apa pun", "Hanya untuk warga dewasa", "Diberikan negara"], "jawaban": 1, "pembahasan": "Hak hidup adalah hak yang tidak dapat dikurangi.", "id": "S058"}, {"kelas": 11, "topik": "PPKn: Demokrasi & HAM", "soal": "Pemilihan umum yang demokratis harus bersifat …", "pilihan": ["Terbuka dan dapat diwakilkan", "Hanya untuk partai besar", "Langsung, umum, bebas, rahasia, jujur, dan adil", "Ditentukan pemerintah"], "jawaban": 2, "pembahasan": "Asas pemilu: luber jurdil.", "id": "S059"}, {"kelas": 11, "topik": "PPKn: Demokrasi & HAM", "soal": "Kebebasan berpendapat diatur dalam UUD 1945 Pasal …", "pilihan": ["27 ayat (1)", "29 ayat (2)", "31 ayat (1)", "28E ayat (3)"], "jawaban": 3, "pembahasan": "Pasal 28E ayat (3) mengatur kebebasan berpendapat.", "id": "S060"}, {"kelas": 12, "topik": "Matematika: Limit & Turunan", "soal": "Nilai limit x→2 dari (x²-4)/(x-2) adalah …", "pilihan": ["4", "0", "2", "Tidak ada"], "jawaban": 0, "pembahasan": "(x²-4)/(x-2)=x+2, untuk x→2 nilainya 4.", "id": "S061"}, {"kelas": 12, "topik": "Matematika: Limit & Turunan", "soal": "Turunan pertama dari f(x)=3x² adalah …", "pilihan": ["3x", "6x", "6x²", "x³"], "jawaban": 1, "pembahasan": "Turunan 3x² adalah 6x.", "id": "S062"}, {"kelas": 12, "topik": "Matematika: Limit & Turunan", "soal": "Turunan dari f(x)=x³+2x adalah …", "pilihan": ["3x²", "x²+2", "3x²+2", "3x+2"], "jawaban": 2, "pembahasan": "Turunan x³=3x² dan 2x=2.", "id": "S063"}, {"kelas": 12, "topik": "Matematika: Limit & Turunan", "soal": "Nilai limit x→∞ dari 1/x adalah …", "pilihan": ["1", "∞", "Tidak tentu", "0"], "jawaban": 3, "pembahasan": "1/x menuju 0 saat x→∞.", "id": "S064"}, {"kelas": 12, "topik": "Matematika: Limit & Turunan", "soal": "Fungsi f(x)=x²-4x+3 memiliki nilai minimum pada x= …", "pilihan": ["2", "-2", "4", "3"], "jawaban": 0, "pembahasan": "Titik puncak x=-b/2a=4/2=2.", "id": "S065"}, {"kelas": 12, "topik": "Bahasa Indonesia: Editorial & Novel", "soal": "Isi utama teks editorial adalah …", "pilihan": ["Cerita dongeng", "Pendapat redaksi terhadap isu aktual", "Langkah memasak", "Laporan observasi"], "jawaban": 1, "pembahasan": "Editorial memuat pendapat redaksi.", "id": "S066"}, {"kelas": 12, "topik": "Bahasa Indonesia: Editorial & Novel", "soal": "Struktur teks editorial diawali dengan …", "pilihan": ["Penegasan ulang saja", "Koda anekdot", "Pengenalan isu", "Orientasi cerita"], "jawaban": 2, "pembahasan": "Editorial diawali pengenalan isu.", "id": "S067"}, {"kelas": 12, "topik": "Bahasa Indonesia: Editorial & Novel", "soal": "Unsur intrinsik novel yang menunjukkan watak tokoh adalah …", "pilihan": ["Latar", "Alur", "Sudut pandang", "Penokohan"], "jawaban": 3, "pembahasan": "Penokohan menunjukkan watak tokoh.", "id": "S068"}, {"kelas": 12, "topik": "Bahasa Indonesia: Editorial & Novel", "soal": "Sudut pandang orang pertama ditandai kata ganti …", "pilihan": ["Aku", "Dia", "Mereka", "Ia"], "jawaban": 0, "pembahasan": "Orang pertama memakai aku/saya.", "id": "S069"}, {"kelas": 12, "topik": "Bahasa Indonesia: Editorial & Novel", "soal": "Nilai yang dapat diambil dari cerita disebut …", "pilihan": ["Tema", "Amanat", "Alur", "Latar"], "jawaban": 1, "pembahasan": "Amanat adalah pesan/nilai cerita.", "id": "S070"}, {"kelas": 12, "topik": "Bahasa Inggris: Caption & Application", "soal": "A caption under a photo mainly functions to …", "pilihan": ["tell a long story", "give a recipe", "explain the photo briefly", "argue an issue"], "jawaban": 2, "pembahasan": "Caption menjelaskan foto secara singkat.", "id": "S071"}, {"kelas": 12, "topik": "Bahasa Inggris: Caption & Application", "soal": "An application letter is written to …", "pilihan": ["invite a friend", "complain about a product", "tell a story", "apply for a job"], "jawaban": 3, "pembahasan": "Application letter untuk melamar pekerjaan.", "id": "S072"}, {"kelas": 12, "topik": "Bahasa Inggris: Caption & Application", "soal": "'Dear Sir/Madam' is used when …", "pilihan": ["the recipient's name is unknown", "writing to a close friend", "writing a caption", "ending a letter"], "jawaban": 0, "pembahasan": "Dear Sir/Madam dipakai bila nama penerima tidak diketahui.", "id": "S073"}, {"kelas": 12, "topik": "Bahasa Inggris: Caption & Application", "soal": "The closing of a formal letter is …", "pilihan": ["See you soon", "Yours faithfully", "Bye", "Love"], "jawaban": 1, "pembahasan": "Penutup formal: Yours faithfully/sincerely.", "id": "S074"}, {"kelas": 12, "topik": "Bahasa Inggris: Caption & Application", "soal": "Which is a caption?", "pilihan": ["Once upon a time there was a king.", "Mix the flour and eggs.", "Students plant trees at school on Friday.", "If I were you, I would study."], "jawaban": 2, "pembahasan": "Kalimat singkat penjelas foto adalah caption.", "id": "S075"}, {"kelas": 12, "topik": "IPA: Listrik & Genetika", "soal": "Kuat arus pada rangkaian dengan tegangan 12 V dan hambatan 4 Ω adalah …", "pilihan": ["48 A", "0,33 A", "16 A", "3 A"], "jawaban": 3, "pembahasan": "I=V/R=12/4=3 A.", "id": "S076"}, {"kelas": 12, "topik": "IPA: Listrik & Genetika", "soal": "Satuan daya listrik adalah …", "pilihan": ["Watt", "Volt", "Ampere", "Ohm"], "jawaban": 0, "pembahasan": "Daya listrik satuannya watt.", "id": "S077"}, {"kelas": 12, "topik": "IPA: Listrik & Genetika", "soal": "Persilangan monohibrid Aa × Aa menghasilkan perbandingan genotipe …", "pilihan": ["3:1 saja genotipe", "1 AA : 2 Aa : 1 aa", "1:1", "Semua AA"], "jawaban": 1, "pembahasan": "Aa×Aa → 1 AA : 2 Aa : 1 aa.", "id": "S078"}, {"kelas": 12, "topik": "IPA: Listrik & Genetika", "soal": "DNA terletak terutama di dalam …", "pilihan": ["Sitoplasma saja", "Membran sel", "Inti sel", "Ribosom"], "jawaban": 2, "pembahasan": "DNA terutama berada di inti sel.", "id": "S079"}, {"kelas": 12, "topik": "IPA: Listrik & Genetika", "soal": "Bioteknologi konvensional memanfaatkan …", "pilihan": ["Rekayasa gen modern", "Kloning gen", "Transfer gen antarspesies", "Mikroorganisme secara langsung"], "jawaban": 3, "pembahasan": "Bioteknologi konvensional memakai mikroorganisme langsung, mis. fermentasi.", "id": "S080"}, {"kelas": 12, "topik": "IPS: Perdagangan & Pembangunan", "soal": "Neraca perdagangan surplus terjadi bila …", "pilihan": ["Ekspor lebih besar dari impor", "Impor lebih besar dari ekspor", "Ekspor sama dengan impor", "Tidak ada perdagangan"], "jawaban": 0, "pembahasan": "Surplus: ekspor > impor.", "id": "S081"}, {"kelas": 12, "topik": "IPS: Perdagangan & Pembangunan", "soal": "Pembangunan ekonomi bertujuan meningkatkan …", "pilihan": ["Jumlah penduduk saja", "Kesejahteraan masyarakat", "Utang luar negeri", "Impor barang mewah"], "jawaban": 1, "pembahasan": "Pembangunan meningkatkan kesejahteraan.", "id": "S082"}, {"kelas": 12, "topik": "IPS: Perdagangan & Pembangunan", "soal": "Indeks Pembangunan Manusia disingkat …", "pilihan": ["PDB", "GNP saja", "IPM (HDI)", "CPI"], "jawaban": 2, "pembahasan": "IPM adalah Indeks Pembangunan Manusia.", "id": "S083"}, {"kelas": 12, "topik": "IPS: Perdagangan & Pembangunan", "soal": "Faktor yang memengaruhi perdagangan internasional adalah …", "pilihan": ["Kesamaan semua negara", "Larangan ekspor total", "Tidak adanya kebutuhan", "Perbedaan sumber daya alam"], "jawaban": 3, "pembahasan": "Perbedaan SDA mendorong perdagangan internasional.", "id": "S084"}, {"kelas": 12, "topik": "IPS: Perdagangan & Pembangunan", "soal": "Kebijakan proteksi bertujuan …", "pilihan": ["Melindungi industri dalam negeri", "Menghapus semua tarif", "Meningkatkan impor bebas", "Menutup pasar lokal"], "jawaban": 0, "pembahasan": "Proteksi melindungi industri domestik.", "id": "S085"}, {"kelas": 12, "topik": "PPKn: Wawasan Nusantara", "soal": "Wawasan Nusantara adalah cara pandang bangsa Indonesia tentang …", "pilihan": ["Negara lain saja", "Diri dan lingkungannya sebagai satu kesatuan", "Ekonomi global saja", "Budaya asing"], "jawaban": 1, "pembahasan": "Wawasan Nusantara memandang Indonesia sebagai satu kesatuan.", "id": "S086"}, {"kelas": 12, "topik": "PPKn: Wawasan Nusantara", "soal": "Konsepsi Wawasan Nusantara meliputi kesatuan …", "pilihan": ["Politik saja", "Ekonomi saja", "Politik, ekonomi, sosial budaya, dan pertahanan keamanan", "Budaya saja"], "jawaban": 2, "pembahasan": "Wawasan Nusantara mencakup kesatuan poleksosbud hankam.", "id": "S087"}, {"kelas": 12, "topik": "PPKn: Wawasan Nusantara", "soal": "Ancaman nonmiliter contohnya …", "pilihan": ["Invasi bersenjata", "Agresi militer", "Pendudukan wilayah", "Penyebaran hoaks yang memecah persatuan"], "jawaban": 3, "pembahasan": "Hoaks adalah ancaman nonmiliter.", "id": "S088"}, {"kelas": 12, "topik": "PPKn: Wawasan Nusantara", "soal": "Bela negara diatur dalam UUD 1945 Pasal …", "pilihan": ["27 ayat (3)", "28A", "30 ayat (1) saja tentang TNI", "33 ayat (1)"], "jawaban": 0, "pembahasan": "Pasal 27 ayat (3) mengatur hak dan kewajiban bela negara.", "id": "S089"}, {"kelas": 12, "topik": "PPKn: Wawasan Nusantara", "soal": "Ketahanan nasional adalah kondisi dinamis bangsa dalam menghadapi …", "pilihan": ["Persaingan dagang saja", "Ancaman, tantangan, hambatan, dan gangguan", "Perubahan musim", "Kemajuan teknologi saja"], "jawaban": 1, "pembahasan": "Ketahanan nasional menghadapi ATHG.", "id": "S090"}], "gratis_topik": {"10": "Matematika: Eksponen & Persamaan", "11": "Matematika: Matriks & Barisan", "12": "Matematika: Limit & Turunan"}};
+const KODE_HASH = ["92b45333027d40eeb3c53b58f332f0bebfaca69a8cb0637db8e94f47b473ae3c", "cc24229fb17bd8438e04f29a7280638f167a54cfdfaddb1711682ec0eb2b444c", "ae46f40ab7c51885487af97fcef078cdee5916384956152360eecc0cc252bd2a", "555f62bc427515566e44812d2d857fbb60e2d228141e21daaa5b5a4d13e99126", "ffce89aa3c2fe54dd7f93e8d95875fb3697b167d6a3ac38b5f0430546892f108", "2684613e1cd6df8dd2431cadc6a9edd2b61b36afdb71cbb5a48e7748101f0f12", "62f222a4c44c85d9272d9a9cd7761ee0d0caf04bd8a0cdc949509bef96bf8b44", "dc1cb4be674a00e432ea08a2a340256a6b35522840bec219f3ef094467b251a1", "b9631e1c4c52ea40e095ef5ec358b2ebc43d4b5f7f3d4073670cf264187af9b9", "8d17a98ab43533e886aeb37753e6e6e8a2311260897d0aa9ddba0d038951b961", "5fd6e5ed1fd03b16d820e0d18770d869e864e6465a2963025e6f6441f522d7c8", "ea73dbb3bb48aa0581a8992fe1e1e679dccbb5b924cdd8fd612e62de67181b05", "054d628b7f4fd01fea7f023d5bfb22edcdcaf3d791e5fa039422b850e26e99a8", "ce3e67ce5ed52ce859225a52b5e467245bb35e9004cbb72bbc8ef2632f5b902a", "18bddd754c17f80040f887a75f5cfd15a6b533a7d32f5e52dc4d5f992015eb93", "6eba95a5ee7e426b9b303f283d287b7570fcee54e00cdf70b30667391829c363", "52b19a69d7d06a42043a0e22bae5d89cec4edc6d189052a9f83518abe34f75e7", "7835c6adf5538de1b6b6389e83e45d2cafb6c405e5d8eaa21aac0b7190ef5cad", "1fed2d4f4dd21558fd425ab968854dee79265375b9963609145c1f2c90720853", "b92c201177dcbd81feeccf4ccc12435ed7d20c09096083d58b3d0cf09ae53655"];
+const HARGA = "Rp19.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+const FAKTA = {
+  "10": "Tips UAS: kerjakan soal mudah dulu, lalu kembali ke soal yang sulit.",
+  "11": "Tips UAS: baca pembahasan setelah latihan, bukan hanya melihat skor.",
+  "12": "Tips UAS: catat topik dengan skor terendah, lalu ulangi topik itu besok."
+};
+let terbuka = localStorage.getItem("uassma2_terbuka") === "1";
+let kelasAktif = 4;
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("uassma2_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function simpan(){ localStorage.setItem("uassma2_progres", JSON.stringify(progres)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function soalKelas(k){ return DATA.soal.filter(s => s.kelas === k); }
+function topikKelas(k){
+  const out = [];
+  soalKelas(k).forEach(s => { if (!out.includes(s.topik)) out.push(s.topik); });
+  return out;
+}
+function gratisTopik(k, t){ return DATA.gratis_topik[String(k)] === t; }
+
+function tampilBeranda(){
+  document.getElementById("badge").textContent = terbuka ? "Akses Penuh" : "Demo Gratis";
+  document.getElementById("badge").className = "badge" + (terbuka ? " penuh" : "");
+  let h = `<div class="card"><h2>Yuk latihan soal SMA!</h2>
+    <p class="note">Pilih kelasmu, lalu kerjakan latihan soal SMA per topik. Setiap soal ada pembahasannya. Topik pertama tiap kelas gratis.</p>
+    <div class="fakta"><b>Fakta seru kelas ${kelasAktif}:</b> ${esc(FAKTA[String(kelasAktif)])}</div>
+    <div class="kelas-row">${[4,5,6].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
+    <div class="tumpuk">
+      <button class="btn lebar" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (6 soal)</button>
+      <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>
+    </div></div>`;
+  topikKelas(kelasAktif).forEach((t, ti) => {
+    const kunci = !gratisTopik(kelasAktif, t) && !terbuka;
+    const p = progres[kelasAktif + "|" + t];
+    const meta = p ? `Skor terbaik: ${p.benar}/${p.total}` : `5 soal latihan`;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t).replace(/'/g,"\\'")}')"><span class="info"><span class="nama">${ti+1}. ${esc(t)}</span><br><span class="meta">${meta}</span></span><span class="chip ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  if (!terbuka){
+    h += `<div class="card"><h3>Buka semua topik</h3>
+      <p class="note">Sekali bayar ${HARGA} untuk akses penuh edisi ini (kelas 10, 11, dan 12). Sudah punya kode akses? Masukkan di bawah.</p>
+      <input class="kode" id="inpKode" placeholder="Kode akses" autocomplete="off">
+      <div class="tumpuk"><button class="btn lebar" onclick="cekKode()">Aktifkan Kode</button>
+      <a class="btn ghost lebar" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses — ${HARGA}</a></div>
+      <p class="note" id="pesanKode"></p></div>`;
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function pilihKelas(k){ kelasAktif = k; tampilBeranda(); }
+
+async function cekKode(){
+  const nilai = document.getElementById("inpKode").value.trim().toUpperCase();
+  if (!nilai) return;
+  const h = await sha256hex(nilai);
+  if (KODE_HASH.includes(h)){
+    terbuka = true; localStorage.setItem("uassma2_terbuka","1"); tampilBeranda();
+  } else {
+    document.getElementById("pesanKode").textContent = "Kode tidak dikenali. Periksa kembali penulisannya.";
+  }
+}
+
+let sesi = null;
+function bukaTopik(t){
+  if (!gratisTopik(kelasAktif, t) && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  sesi = {judul: "Kelas " + kelasAktif + " — " + t, soal: soalKelas(kelasAktif).filter(s => s.topik === t), idx: 0, benar: 0, kunci: kelasAktif + "|" + t};
+  tampilSoal();
+}
+function acak(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulaiTryout(){
+  const bebas = soalKelas(kelasAktif).filter(s => gratisTopik(kelasAktif, s.topik) || terbuka);
+  sesi = {judul: "Tryout Mini Kelas " + kelasAktif, soal: acak(bebas).slice(0, 6), idx: 0, benar: 0};
+  tampilSoal();
+}
+
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><h3>${esc(sesi.judul)}</h3>
+    <p class="note">Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+    <div class="bar"><i style="width:${(sesi.idx/sesi.soal.length)*100}%"></i></div>
+    <p class="soal-teks">${esc(q.soal)}</p><div id="opsi">`;
+  q.pilihan.forEach((o, i) => { h += `<button class="opsi" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(o)}</button>`; });
+  h += `</div><div id="pembahasan"></div>
+    <div class="tumpuk"><button class="btn ghost lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  document.querySelectorAll(".opsi").forEach((el, j) => {
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const terakhir = sesi.idx === sesi.soal.length - 1;
+  document.getElementById("pembahasan").innerHTML =
+    `<div class="pembahasan"><b>${benar ? "✅ Benar!" : "❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+     <div class="tumpuk"><button class="btn lebar" onclick="${terakhir ? "selesai()" : "lanjut()"}">${terakhir ? "Lihat Hasil" : "Soal Berikutnya"}</button></div>`;
+}
+function lanjut(){ sesi.idx++; tampilSoal(); }
+
+function selesai(){
+  const total = sesi.soal.length, benar = sesi.benar;
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci];
+    if (!lama || benar > lama.benar) progres[sesi.kunci] = {benar, total};
+    simpan();
+  }
+  const persen = Math.round(benar/total*100);
+  const bintang = persen >= 80 ? "⭐⭐⭐" : persen >= 50 ? "⭐⭐" : "⭐";
+  app.innerHTML = `<div class="card"><h2 style="text-align:center">${esc(sesi.judul)} Selesai</h2>
+    <div class="bintang">${bintang}</div>
+    <div class="skor-besar">${benar}/${total}</div>
+    <p class="note" style="text-align:center">Skor ${persen}% — ${persen>=80?"hebat, kamu menguasai topik ini!":persen>=50?"bagus, ulangi soal yang salah ya.":"tidak apa-apa, coba lagi pelan-pelan ya."}</p>
+    <div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button>
+    <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function tampilAnalisis(){
+  let h = `<div class="card"><h2>📊 Kemajuanku — Kelas ${kelasAktif}</h2><p class="note">Skor terbaikmu di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  topikKelas(kelasAktif).forEach(t => {
+    const p = progres[kelasAktif + "|" + t];
+    const pct = p ? Math.round(p.benar/p.total*100) : 0;
+    const kelas = !p ? "" : pct >= 80 ? "ok" : pct >= 50 ? "warn" : "low";
+    h += `<div class="card" style="padding:12px 16px"><b>${esc(t)}</b><div class="note">${p ? `Skor terbaik ${p.benar}/${p.total} (${pct}%)` : "Belum dikerjakan"}</div><div class="bar ${kelas}"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h += `<div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
